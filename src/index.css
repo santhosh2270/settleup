@@ -1,0 +1,193 @@
+@import url('https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 96%;
+    --foreground: 0 0% 20%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 20%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 20%;
+
+    /* Splitwise green */
+    --primary: 160 65% 45%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 160 25% 95%;
+    --secondary-foreground: 160 50% 35%;
+
+    --muted: 0 0% 93%;
+    --muted-foreground: 0 0% 45%;
+
+    --accent: 160 30% 93%;
+    --accent-foreground: 160 50% 35%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Splitwise colors */
+    --splitwise-green: 160 55% 55%;
+    --splitwise-orange: 16 100% 59%;
+    --splitwise-teal: 162 47% 42%;
+
+    --success: 160 55% 55%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+
+    --border: 0 0% 90%;
+    --input: 0 0% 90%;
+    --ring: 160 65% 45%;
+
+    --radius: 0.5rem;
+
+    /* Money colors - Splitwise style */
+    --money-positive: 160 55% 55%;
+    --money-negative: 16 100% 59%;
+    --money-neutral: 0 0% 45%;
+
+    /* Shadows */
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.08);
+    --shadow-elevated: 0 4px 12px rgba(0, 0, 0, 0.15);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 0 0% 20%;
+    --sidebar-primary: 160 65% 45%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 160 30% 93%;
+    --sidebar-accent-foreground: 160 50% 35%;
+    --sidebar-border: 0 0% 90%;
+    --sidebar-ring: 160 65% 45%;
+  }
+
+  .dark {
+    --background: 220 15% 13%;
+    --foreground: 0 0% 95%;
+
+    --card: 220 15% 17%;
+    --card-foreground: 0 0% 95%;
+
+    --popover: 220 15% 17%;
+    --popover-foreground: 0 0% 95%;
+
+    --primary: 160 55% 50%;
+    --primary-foreground: 0 0% 10%;
+
+    --secondary: 220 15% 22%;
+    --secondary-foreground: 160 40% 70%;
+
+    --muted: 220 15% 20%;
+    --muted-foreground: 0 0% 60%;
+
+    --accent: 220 15% 22%;
+    --accent-foreground: 160 40% 70%;
+
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --splitwise-green: 160 50% 55%;
+    --splitwise-orange: 16 90% 60%;
+    --splitwise-teal: 162 45% 48%;
+
+    --success: 160 50% 55%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 38 80% 55%;
+    --warning-foreground: 0 0% 100%;
+
+    --border: 220 15% 25%;
+    --input: 220 15% 25%;
+    --ring: 160 55% 50%;
+
+    --money-positive: 160 50% 55%;
+    --money-negative: 16 90% 60%;
+    --money-neutral: 0 0% 60%;
+
+    --sidebar-background: 220 15% 13%;
+    --sidebar-foreground: 0 0% 95%;
+    --sidebar-primary: 160 55% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 15% 22%;
+    --sidebar-accent-foreground: 0 0% 95%;
+    --sidebar-border: 220 15% 25%;
+    --sidebar-ring: 160 55% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    font-family: 'Lato', system-ui, sans-serif;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+}
+
+@layer utilities {
+  .text-money-positive {
+    color: hsl(var(--money-positive));
+  }
+
+  .text-money-negative {
+    color: hsl(var(--money-negative));
+  }
+
+  .text-money-neutral {
+    color: hsl(var(--money-neutral));
+  }
+
+  .bg-splitwise-green {
+    background-color: hsl(var(--splitwise-green));
+  }
+
+  .bg-splitwise-teal {
+    background-color: hsl(var(--splitwise-teal));
+  }
+
+  .text-splitwise-green {
+    color: hsl(var(--splitwise-green));
+  }
+
+  .text-splitwise-orange {
+    color: hsl(var(--splitwise-orange));
+  }
+
+  .shadow-card {
+    box-shadow: var(--shadow-card);
+  }
+
+  .shadow-elevated {
+    box-shadow: var(--shadow-elevated);
+  }
+
+  /* Number input hide arrows */
+  input[type='number']::-webkit-inner-spin-button,
+  input[type='number']::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  input[type='number'] {
+    -moz-appearance: textfield;
+  }
+}
+
+/* Bottom navigation safe area */
+@supports (padding-bottom: env(safe-area-inset-bottom)) {
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
